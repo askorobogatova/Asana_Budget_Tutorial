@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Туторіал з використання Budget в Asana</title>
+    <!-- Підключення Tailwind CSS для стилізації -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased line-height-relaxed">
+
+    <main class="max-w-4xl mx-auto py-10 px-6 sm:px-8 bg-white shadow-xl my-10 rounded-2xl border border-gray-100">
+        
+        <!-- Заголовок -->
+        <header class="mb-10 text-center">
+            <div class="inline-block bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-sm font-semibold tracking-wide mb-4">Короткий посібник</div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">Як працювати з бюджетом проєкту (Project Budget) в Asana</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Відстеження бюджету в Asana дозволяє тримати фінанси або витрачені години під контролем прямо там, де виконується робота. Використовуючи <strong>Custom Fields (Кастомні поля)</strong>, <strong>Формули</strong> та <strong>Portfolios</strong>, ви можете порівнювати заплановані витрати з фактичними в режимі реального часу.
+            </p>
+        </header>
+
+        <div class="space-y-12">
+            
+            <!-- Крок 1 -->
+            <section>
+                <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-emerald-100 pb-2 mb-6 flex items-center">
+                    <span class="bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">1</span>
+                    Створення полів для Бюджету
+                </h2>
+                <p class="mb-4 text-gray-700">Основа контролю бюджету — це створення правильних кастомних полів у вашому проєкті. Зазвичай потрібні два поля: "Оцінена вартість" (Estimated Cost) та "Фактична вартість" (Actual Cost).</p>
+                
+                <ol class="list-decimal list-inside space-y-2 text-gray-700 ml-2 mb-6">
+                    <li>У вашому проєкті натисніть <strong>Customize (Налаштувати)</strong> у правому верхньому куті.</li>
+                    <li>Оберіть <strong>Add Field (Додати поле)</strong>.</li>
+                    <li>Виберіть тип <strong>Number (Число)</strong> та формат <strong>Currency (Валюта)</strong>.</li>
+                </ol>
+
+                <!-- UI Мокап: Створення кастомного поля -->
+                <div class="max-w-sm mx-auto bg-white border border-gray-200 rounded-lg shadow-xl overflow-hidden font-sans my-8">
+                    <div class="bg-gray-50 p-4 border-b border-gray-200 font-bold text-gray-800 flex justify-between items-center">
+                        Add field
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 mb-1">Field title</label>
+                            <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-emerald-500" value="Estimated Cost" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 mb-1">Field type</label>
+                            <div class="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-800 flex items-center justify-between bg-gray-50 cursor-not-allowed">
+                                <span class="flex items-center"><span class="font-mono bg-gray-200 px-1 rounded mr-2 text-xs">123</span> Number</span>
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 mb-1">Format</label>
+                            <div class="w-full border border-emerald-500 rounded px-3 py-2 text-sm text-gray-800 flex items-center justify-between bg-emerald-50">
+                                <span class="flex items-center font-medium"><span class="text-emerald-700 mr-2 font-bold">$</span> Currency (USD)</span>
+                                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                        </div>
+                        <button class="w-full bg-[#4573D2] text-white rounded py-2 text-sm font-medium mt-2">Create field</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Крок 2 -->
+            <section>
+                <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-emerald-100 pb-2 mb-6 flex items-center">
+                    <span class="bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">2</span>
+                    Відстеження витрат на рівні завдань
+                </h2>
+                <p class="mb-4 text-gray-700">Після створення полів, вони з'являться у кожному завданні вашого проєкту. Тепер команда може вносити фінансові дані під час роботи.</p>
+                
+                <ul class="space-y-3 text-gray-700 ml-2 mb-6">
+                    <li class="flex items-start">
+                        <span class="text-emerald-500 mr-2 mt-0.5">▪</span>
+                        <span><strong>Estimated Cost (План):</strong> Заповнюється на етапі планування. Це ваш ліміт або очікувана сума витрат на конкретну задачу.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-emerald-500 mr-2 mt-0.5">▪</span>
+                        <span><strong>Actual Cost (Факт):</strong> Заповнюється виконавцем після оплати рахунку, закупівлі або завершення робіт.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-emerald-500 mr-2 mt-0.5">▪</span>
+                        <span><strong>Формули (Advanced/Enterprise):</strong> Ви можете створити поле <em>"Remaining Budget" (Залишок)</em>, яке автоматично рахуватиме різницю між планом і фактом.</span>
+                    </li>
+                </ul>
+
+                <!-- UI Мокап: Панель завдання з полями бюджету -->
+                <div class="max-w-sm mx-auto bg-white border border-gray-200 rounded-xl shadow-lg font-sans my-8 overflow-hidden">
+                    <div class="p-5 border-b border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800 flex items-center">
+                            <div class="w-4 h-4 rounded-full border-2 border-gray-300 mr-2"></div>
+                            Закупівля ліцензій Adobe CC
+                        </h3>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <div class="flex items-center text-sm">
+                            <span class="w-32 text-gray-500">Assignee</span>
+                            <div class="flex items-center font-medium text-gray-800">
+                                <div class="w-6 h-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs mr-2">І</div>
+                                Ігор М.
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-gray-100 pt-4 mt-2">
+                            <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Financial Tracking</div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center text-sm justify-between">
+                                    <span class="text-gray-600 flex items-center">
+                                        <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                        Estimated Cost
+                                    </span>
+                                    <span class="font-medium text-gray-800 bg-gray-50 px-2 py-1 rounded border border-gray-200">$ 1,200.00</span>
+                                </div>
+                                <div class="flex items-center text-sm justify-between">
+                                    <span class="text-gray-600 flex items-center">
+                                        <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                        Actual Cost
+                                    </span>
+                                    <span class="font-medium text-gray-800 bg-emerald-50 px-2 py-1 rounded border border-emerald-200">$ 1,050.00</span>
+                                </div>
+                                <div class="flex items-center text-sm justify-between bg-gray-50 p-2 rounded">
+                                    <span class="text-gray-500 font-medium text-xs flex items-center">
+                                        <span class="font-mono bg-purple-100 text-purple-700 px-1 rounded text-[10px] mr-2">fx</span> Remaining
+                                    </span>
+                                    <span class="font-bold text-emerald-600">$ 150.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Крок 3 -->
+            <section>
+                <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-emerald-100 pb-2 mb-6 flex items-center">
+                    <span class="bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">3</span>
+                    Контроль у Dashboards та Portfolios
+                </h2>
+                <p class="mb-4 text-gray-700">Окремі завдання — це добре, але керівнику потрібно бачити загальну картину. Asana автоматично сумує числові поля.</p>
+                
+                <div class="grid gap-4 mb-6 sm:grid-cols-2">
+                    <div class="bg-white border border-gray-200 shadow-sm rounded-lg p-5">
+                        <h4 class="font-bold text-indigo-700 mb-2">Вкладка Dashboard (Аналітика)</h4>
+                        <p class="text-sm text-gray-600">Створіть графік типу <em>"Number"</em> або <em>"Bar chart"</em>, щоб побачити загальну суму <code>Actual Cost</code> по всьому проєкту в реальному часі.</p>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-200 shadow-sm rounded-lg p-5">
+                        <h4 class="font-bold text-indigo-700 mb-2">Portfolios (Портфоліо проєктів)</h4>
+                        <p class="text-sm text-gray-600">Додайте поля бюджету до Портфоліо, щоб порівнювати фінансове здоров'я одразу 10-20 проєктів на одному екрані.</p>
+                    </div>
+                </div>
+
+                <!-- UI Мокап: Portfolio List View -->
+                <div class="w-full mx-auto bg-white border border-gray-200 rounded-xl shadow-lg font-sans my-8 overflow-hidden text-left">
+                    <div class="bg-gray-50 border-b border-gray-200 flex text-xs text-gray-500 font-bold uppercase tracking-wider">
+                        <div class="w-1/2 p-3 border-r border-gray-200">Project Name</div>
+                        <div class="w-1/4 p-3 text-right border-r border-gray-200">Project Budget</div>
+                        <div class="w-1/4 p-3 text-right">Actual Cost</div>
+                    </div>
+                    
+                    <!-- Row 1: Good standing -->
+                    <div class="flex border-b border-gray-100 items-center hover:bg-gray-50">
+                        <div class="w-1/2 p-3 text-sm font-medium text-gray-800 border-r border-gray-200 flex items-center">
+                            <div class="w-3 h-3 rounded bg-blue-500 mr-2"></div> Маркетингова Кампанія Q3
+                        </div>
+                        <div class="w-1/4 p-3 text-sm text-gray-600 text-right border-r border-gray-200">$50,000</div>
+                        <div class="w-1/4 p-3 flex flex-col justify-center text-right">
+                            <span class="text-sm font-medium text-emerald-600">$32,500</span>
+                            <div class="w-full bg-gray-200 rounded-full h-1.5 mt-1 ml-auto">
+                                <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Over budget -->
+                    <div class="flex border-b border-gray-100 items-center hover:bg-gray-50 bg-red-50/20">
+                        <div class="w-1/2 p-3 text-sm font-medium text-gray-800 border-r border-gray-200 flex items-center">
+                            <div class="w-3 h-3 rounded bg-purple-500 mr-2"></div> Конференція IT-Tech
+                        </div>
+                        <div class="w-1/4 p-3 text-sm text-gray-600 text-right border-r border-gray-200">$15,000</div>
+                        <div class="w-1/4 p-3 flex flex-col justify-center text-right">
+                            <span class="text-sm font-bold text-red-600">$16,200</span>
+                            <div class="w-full bg-gray-200 rounded-full h-1.5 mt-1 ml-auto">
+                                <div class="bg-red-500 h-1.5 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Приклади -->
+            <section>
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 mt-8 text-center">5 Змодельованих робочих ситуацій (Приклади)</h2>
+                
+                <div class="space-y-6">
+                    <!-- Приклад 1 -->
+                    <div class="bg-white shadow-sm border border-gray-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="bg-emerald-50 px-5 py-3 border-b border-gray-200 flex items-center">
+                            <span class="text-emerald-600 mr-2 text-xl">🪵</span>
+                            <h3 class="font-bold text-lg text-gray-800">Ситуація 1: Відділ R&D (Бюджет на прототипування)</h3>
+                        </div>
+                        <div class="p-5">
+                            <ul class="space-y-2 text-gray-700">
+                                <li><strong>Контекст:</strong> R&D розробляє новий DIY набір для пірографії та аксесуарів зі шкіри. Є бюджет на закупівлю тестових матеріалів (шкіра, зразки дерева, прототипи випалювачів).</li>
+                                <li><strong>Як застосувати:</strong> Ви додаєте поле <em>Prototype Cost (Витрати на прототип)</em>.</li>
+                                <li><strong>Механіка:</strong> Коли спеціаліст R&D замовляє нові леза чи шматки шкіри для тесту, він вписує суму в це поле. Керівник відділу бачить загальну суму витрат на розробку одного продукту до його запуску у виробництво.</li>
+                            </ul>
+                            
+                            <!-- UI Mockup: List View R&D -->
+                            <div class="mt-4 bg-white border border-gray-200 rounded-lg shadow-sm p-0 text-sm font-sans max-w-lg overflow-hidden">
+                                <div class="flex bg-gray-50 border-b border-gray-200 p-2 text-xs font-bold text-gray-500 uppercase">
+                                    <div class="flex-1">Task</div>
+                                    <div class="w-28 text-right">Prototype Cost</div>
+                                </div>
+                                <div class="flex p-3 border-b border-gray-100 items-center">
+                                    <div class="flex-1 flex items-center"><div class="w-3 h-3 rounded-full border-2 border-gray-300 mr-2"></div> Закупівля зразків шкіри</div>
+                                    <div class="w-28 text-right font-medium text-gray-800">$120.50</div>
+                                </div>
+                                <div class="flex p-3 items-center bg-gray-50">
+                                    <div class="flex-1 font-bold text-gray-600 text-right">Total:</div>
+                                    <div class="w-28 text-right font-bold text-emerald-600">$120.50</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Приклад 2 -->
+                    <div class="bg-white shadow-sm border border-gray-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="bg-emerald-50 px-5 py-3 border-b border-gray-200 flex items-center">
+                            <span class="text-emerald-600 mr-2 text-xl">📸</span>
+                            <h3 class="font-bold text-lg text-gray-800">Ситуація 2: Відділ Контенту (Контроль витрат на продакшн)</h3>
+                        </div>
+                        <div class="p-5">
+                            <ul class="space-y-2 text-gray-700">
+                                <li><strong>Контекст:</strong> Зйомка відео та A+ контенту для нової бушкрафт сокири на Amazon та Shopify. Є ліміт коштів на реквізит та оренду локацій.</li>
+                                <li><strong>Як застосувати:</strong> Використання формули <code>Estimated Cost - Actual Cost</code>.</li>
+                                <li><strong>Механіка:</strong> Для зйомки в лісі на оренду позашляховика та реквізит заклали $300 (Estimated). Фактично витратили $350 (Actual). Поле "Залишок" стає червоним зі значенням -$50. Контент-менеджер бачить, що ці $50 треба зекономити на наступній студійній зйомці.</li>
+                            </ul>
+
+                            <!-- UI Mockup: Formula field negative -->
+                            <div class="mt-4 bg-white border border-gray-200 rounded-lg shadow-sm p-3 font-sans max-w-sm flex justify-between items-center">
+                                <span class="text-sm font-medium text-gray-800 truncate pr-2">Оренда авто та реквізит</span>
+                                <div class="flex space-x-2 text-xs flex-shrink-0">
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded">Est: $300</span>
+                                    <span class="bg-red-50 text-red-600 font-bold px-2 py-1 rounded border border-red-100">Rem: -$50</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Приклад 3 -->
+                    <div class="bg-white shadow-sm border border-gray-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="bg-emerald-50 px-5 py-3 border-b border-gray-200 flex items-center">
+                            <span class="text-emerald-600 mr-2 text-xl">⏱️</span>
+                            <h3 class="font-bold text-lg text-gray-800">Ситуація 3: Контент та Маркетинг (Бюджет часу на туторіали)</h3>
+                        </div>
+                        <div class="p-5">
+                            <ul class="space-y-2 text-gray-700">
+                                <li><strong>Контекст:</strong> Регулярне створення DIY-туторіалів (відео) для YouTube та SMM. Час контент-мейкера та монтажера — це гроші компанії.</li>
+                                <li><strong>Як застосувати:</strong> Використання вбудованих полів Asana: <em>Estimated Time</em> та <em>Actual Time</em>.</li>
+                                <li><strong>Механіка:</strong> Монтаж довгого туторіалу по вирізанню фігурки оцінено в 20 годин. Під час монтажу спеціаліст трекає час. Якщо витрачено 18.5 годин, а відео готове лише наполовину, лід відділу контенту бачить ризик "перевитрати" часу і може спростити формат.</li>
+                            </ul>
+
+                            <!-- UI Mockup: Time Tracking -->
+                            <div class="mt-4 bg-white border border-gray-200 rounded-lg shadow-sm p-4 font-sans max-w-sm">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-bold text-gray-800">Монтаж DIY туторіалу "Ведмідь"</span>
+                                </div>
+                                <div class="bg-gray-50 border border-gray-200 rounded p-2 flex items-center justify-between text-sm">
+                                    <div class="flex items-center text-gray-600">
+                                        <svg class="w-4 h-4 mr-1 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                        18h 30m
+                                    </div>
+                                    <div class="text-gray-400">/</div>
+                                    <div class="text-gray-600">20h 00m</div>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5 mt-2">
+                                    <div class="bg-blue-500 h-1.5 rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Приклад 4 -->
+                    <div class="bg-white shadow-sm border border-gray-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="bg-emerald-50 px-5 py-3 border-b border-gray-200 flex items-center">
+                            <span class="text-emerald-600 mr-2 text-xl">🛒</span>
+                            <h3 class="font-bold text-lg text-gray-800">Ситуація 4: Рітейл (Etsy/Shopify) — Витрати на підрядників</h3>
+                        </div>
+                        <div class="p-5">
+                            <ul class="space-y-2 text-gray-700">
+                                <li><strong>Контекст:</strong> Для запуску нових товарів залучаються як In-house співробітники, так і зовнішні підрядники (інфлюенсери для оглядів, перекладачі для Allegro).</li>
+                                <li><strong>Як застосувати:</strong> Кастомне поле-список (Single-select) <em>"External Vendor?"</em> (Yes/No) + цифрове поле <em>Amount</em>.</li>
+                                <li><strong>Механіка:</strong> Завдання "Написання SEO текстів" робить штатна команда (Vendor = No). А завдання "Огляд ножа від блогера на YouTube" замовляється зовні (Vendor = Yes, Amount = $450). Завдяки фільтрам ви бачите чисті суми, які компанія має виплатити зовнішнім партнерам.</li>
+                            </ul>
+
+                            <!-- UI Mockup: External vs Internal -->
+                            <div class="mt-4 bg-white border border-gray-200 rounded-lg shadow-sm p-0 text-sm font-sans max-w-lg overflow-hidden">
+                                <div class="flex bg-gray-50 border-b border-gray-200 p-2 text-xs font-bold text-gray-500 uppercase">
+                                    <div class="flex-1">Task name</div>
+                                    <div class="w-28 text-center">External Vendor?</div>
+                                    <div class="w-24 text-right">Amount</div>
+                                </div>
+                                <div class="flex p-3 border-b border-gray-100 items-center">
+                                    <div class="flex-1 flex items-center"><div class="w-3 h-3 rounded-full border-2 border-gray-300 mr-2 flex-shrink-0"></div> <span class="truncate">Огляд від блогера</span></div>
+                                    <div class="w-28 flex justify-center"><span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded text-[11px] font-bold">Yes</span></div>
+                                    <div class="w-24 text-right font-medium text-gray-800">$ 450.00</div>
+                                </div>
+                                <div class="flex p-3 items-center bg-gray-50">
+                                    <div class="flex-1 flex items-center text-gray-500"><div class="w-3 h-3 rounded-full border-2 border-gray-300 mr-2 flex-shrink-0"></div> <span class="truncate">SEO лістинг (In-house)</span></div>
+                                    <div class="w-28 flex justify-center"><span class="bg-gray-200 text-gray-600 px-2 py-0.5 rounded text-[11px] font-bold">No</span></div>
+                                    <div class="w-24 text-right font-medium text-gray-400">$ 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Приклад 5 -->
+                    <div class="bg-white shadow-sm border border-gray-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="bg-emerald-50 px-5 py-3 border-b border-gray-200 flex items-center">
+                            <span class="text-emerald-600 mr-2 text-xl">📦</span>
+                            <h3 class="font-bold text-lg text-gray-800">Ситуація 5: Amazon (Загальний бюджет на запуск товару)</h3>
+                        </div>
+                        <div class="p-5">
+                            <ul class="space-y-2 text-gray-700">
+                                <li><strong>Контекст:</strong> Компанія виділила загальний бюджет на лонч нового набору (ножі + вартух для столярів) на Amazon.</li>
+                                <li><strong>Як застосувати:</strong> На рівні Portfolios задається <em>Project Budget</em> = $5,000. В проєкті створюються завдання з витратами на Vine Program, PPC кампанію та купівлю відгуків.</li>
+                                <li><strong>Механіка:</strong> Відділ Amazon фіксує витрати по кожній рекламній ініціативі. У Портфоліо автоматично заповнюється "прогрес-бар" бюджету. Керівництво бачить, що витрачено 90% бюджету на запуск, і може оцінити перші результати продажів.</li>
+                            </ul>
+                            
+                            <!-- UI Mockup: Portfolio Budget Progress -->
+                            <div class="mt-4 bg-white border border-gray-200 rounded-lg shadow-sm p-5 text-sm font-sans max-w-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-8 h-8 rounded bg-orange-100 flex items-center justify-center mr-3 border border-orange-200">
+                                        <span class="text-orange-600 text-lg">🪓</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 leading-tight">Amazon: Лонч Нових Наборів</h4>
+                                        <p class="text-[11px] text-gray-500 uppercase font-bold tracking-wider">Portfolio</p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-end mb-1">
+                                    <span class="text-2xl font-extrabold text-gray-800">$4,500</span>
+                                    <span class="text-sm font-medium text-gray-500 mb-1">of $5,000</span>
+                                </div>
+                                <div class="w-full bg-gray-100 rounded-full h-2.5 mb-2 overflow-hidden border border-gray-200 shadow-inner">
+                                    <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 90%"></div>
+                                </div>
+                                <div class="text-xs text-gray-500 flex justify-between mt-2">
+                                    <span class="flex items-center"><div class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5"></div><span class="font-bold text-gray-700 mr-1">90%</span> spent</span>
+                                    <span class="text-emerald-700 font-bold bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded">$500 remaining</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Порада -->
+            <div class="bg-blue-50 border-l-4 border-blue-500 rounded-r-lg p-6 shadow-sm">
+                <h4 class="flex items-center text-blue-800 font-bold text-lg mb-2">
+                    <span class="text-2xl mr-2">💡</span> Порада для профі (Rules & Автоматизація):
+                </h4>
+                <p class="text-blue-900">
+                    Ви можете налаштувати <strong>Правило (Rule)</strong> в Asana: <em>"Якщо завдання переміщується в колонку 'Оплачено', автоматично скопіювати значення з поля 'Estimated Cost' в поле 'Actual Cost'"</em> (якщо суми зазвичай збігаються). Це зменшить ручну роботу для команди!
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
